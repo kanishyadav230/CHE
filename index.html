@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Climate Anomaly Intelligence System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-ring"></div>
+        <p>Analyzing live climate patterns...</p>
+    </div>
+
+    <div class="page-shell">
+        <header class="hero" id="home">
+            <nav class="navbar glass-card">
+                <div class="brand">
+                    <span class="brand-mark">AI</span>
+                    <div>
+                        <h1>Climate Anomaly Intelligence</h1>
+                        <p>Predictive weather insights for smart monitoring</p>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#alerts">Alerts</a>
+                    <a href="#predictions">Predictions</a>
+                    <a href="#about">About</a>
+                </div>
+            </nav>
+
+            <section class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">AI Climate Anomaly Intelligence System</p>
+                    <h2>Detect climate irregularities before they become disruptions.</h2>
+                    <p class="hero-text">
+                        This website studies temperature and rainfall patterns, compares them with average values,
+                        highlights anomalies, and presents short-range forecasts for demonstration and academic use.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button primary" href="#dashboard">Explore Dashboard</a>
+                        <a class="button secondary" href="#about">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-panel glass-card">
+                    <div class="signal-grid">
+                        <div>
+                            <span>Risk Score</span>
+                            <strong id="riskScore">--</strong>
+                        </div>
+                        <div>
+                            <span>Live Alerts</span>
+                            <strong id="liveAlertCount">--</strong>
+                        </div>
+                        <div>
+                            <span>Avg Temperature</span>
+                            <strong id="heroAvgTemp">--</strong>
+                        </div>
+                        <div>
+                            <span>Avg Rainfall</span>
+                            <strong id="heroAvgRain">--</strong>
+                        </div>
+                    </div>
+                    <div class="pulse-line">
+                        <span></span>
+                    </div>
+                    <p class="panel-note">Anomalies are identified when observed values move beyond configured monitoring thresholds.</p>
+                </div>
+            </section>
+        </header>
+
+        <main>
+            <section class="section" id="dashboard">
+                <div class="section-heading">
+                    <p class="eyebrow">Dashboard</p>
+                    <h3>Operational climate monitoring</h3>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card glass-card">
+                        <span>Current Temperature</span>
+                        <strong id="currentTemp">--</strong>
+                        <small id="tempStatus">Status: --</small>
+                    </article>
+                    <article class="stat-card glass-card">
+                        <span>Current Rainfall</span>
+                        <strong id="currentRain">--</strong>
+                        <small id="rainStatus">Status: --</small>
+                    </article>
+                    <article class="stat-card glass-card">
+                        <span>Detected Anomalies</span>
+                        <strong id="anomalyCount">--</strong>
+                        <small>Across the loaded dataset</small>
+                    </article>
+                    <article class="stat-card glass-card">
+                        <span>Average Conditions</span>
+                        <strong id="averageSnapshot">--</strong>
+                        <small>Temperature and rainfall baseline</small>
+                    </article>
+                </div>
+
+                <div class="charts-grid">
+                    <article class="chart-card glass-card">
+                        <div class="card-header">
+                            <h4>Temperature Trend</h4>
+                            <span class="legend-dot red"></span>
+                        </div>
+                        <canvas id="temperatureChart"></canvas>
+                    </article>
+                    <article class="chart-card glass-card">
+                        <div class="card-header">
+                            <h4>Rainfall Distribution</h4>
+                            <span class="legend-dot cyan"></span>
+                        </div>
+                        <canvas id="rainfallChart"></canvas>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="alerts">
+                <div class="section-heading">
+                    <p class="eyebrow">Alerts</p>
+                    <h3>Dynamic anomaly notifications</h3>
+                </div>
+                <div class="alerts-layout">
+                    <div class="alerts-list glass-card" id="alertsContainer"></div>
+                    <div class="map-card glass-card">
+                        <div class="card-header">
+                            <h4>Regional Monitoring Map</h4>
+                            <span class="map-status">Placeholder</span>
+                        </div>
+                        <div class="map-placeholder">
+                            <div class="map-glow"></div>
+                            <div class="map-grid"></div>
+                            <div class="map-marker marker-one"></div>
+                            <div class="map-marker marker-two"></div>
+                            <div class="map-marker marker-three"></div>
+                            <p>Satellite-linked anomaly region preview</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="predictions">
+                <div class="section-heading">
+                    <p class="eyebrow">Predictions</p>
+                    <h3>Short-range forecasting and anomaly outlook</h3>
+                </div>
+                <div class="prediction-grid">
+                    <article class="chart-card glass-card">
+                        <div class="card-header">
+                            <h4>Temperature Forecast</h4>
+                            <span class="forecast-badge">Moving Trend</span>
+                        </div>
+                        <canvas id="predictionChart"></canvas>
+                    </article>
+                    <article class="insight-card glass-card">
+                        <h4>Prediction Highlights</h4>
+                        <div id="predictionInsights" class="insight-list"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section about-section" id="about">
+                <div class="section-heading">
+                    <p class="eyebrow">About</p>
+                    <h3>Why anomaly detection matters</h3>
+                </div>
+                <div class="about-grid">
+                    <article class="glass-card about-card">
+                        <h4>Detection Logic</h4>
+                        <p>
+                            The system computes average temperature and rainfall from the CSV dataset and marks values as anomalies
+                            when the deviation crosses the threshold.
+                        </p>
+                    </article>
+                    <article class="glass-card about-card">
+                        <h4>Prediction Engine</h4>
+                        <p>
+                            A simple moving-trend method predicts future values from recent observations and displays them on the chart.
+                        </p>
+                    </article>
+                    <article class="glass-card about-card">
+                        <h4>Use Cases</h4>
+                        <p>
+                            Ideal for project submission, viva presentation, classroom demonstration, and smart weather monitoring concepts.
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>
